@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML.LAB — Learn HTML</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0c0a12;--bg2:#12101c;--bg3:#1a1728;--bg4:#221f33;--bdr:#2a2640;--g:#f43f5e;--gd:#be123c;--gg:rgba(244,63,94,.15);--y:#facc15;--yd:rgba(250,204,21,.08);--b:#38bdf8;--bd:rgba(56,189,248,.08);--r:#f87171;--p:#a78bfa;--o:#fb923c;--t1:#e8e4f0;--t2:#9e98b0;--t3:#5a5470}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Space Mono',monospace;background:var(--bg);color:var(--t1);min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:9999}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:0 0}::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:4px}
+header{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr);background:var(--bg2);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{min-width:auto;width:auto;padding:0 6px;width:32px;height:32px;background:var(--g);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--bg);font-family:'Syne',sans-serif}
+.logo-text{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}.logo-text span{color:var(--g)}
+.hdr-r{display:flex;align-items:center;gap:16px;font-size:11px;color:var(--t2)}
+.xp{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600}
+.pbar{width:120px;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}.pbar-f{height:100%;background:var(--g);transition:width .5s;border-radius:2px}
+.app{display:grid;grid-template-columns:250px 1fr;height:calc(100vh - 53px)}
+.sb{background:var(--bg2);border-right:1px solid var(--bdr);overflow-y:auto;padding:8px 0}
+.sb-sec{padding:12px 16px 4px;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--t3)}
+.sb-i{display:flex;align-items:center;gap:10px;padding:7px 16px;cursor:pointer;font-size:12px;color:var(--t2);transition:all .1s;border-left:2px solid transparent}
+.sb-i:hover{background:var(--bg4);color:var(--t1)}
+.sb-i.act{background:var(--gg);border-left-color:var(--g);color:var(--g)}
+.sb-i.done .si-n{background:var(--g);color:var(--bg)}
+.si-n{width:20px;height:20px;border-radius:5px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}
+.main{overflow-y:auto}.lv{max-width:900px;margin:0 auto;padding:32px 40px 60px}
+.l-badge{display:inline-flex;align-items:center;gap:5px;background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:14px;font-size:10px;color:var(--g);margin-bottom:12px}
+.l-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;margin-bottom:6px}
+.l-desc{color:var(--t2);font-size:13px;line-height:1.7;margin-bottom:24px}
+.blk{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.blk h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:8px}
+.blk p,.blk li{font-size:12.5px;line-height:1.7;color:var(--t2)}
+.blk code{background:var(--bg);padding:1px 6px;border-radius:3px;font-size:11.5px;color:var(--g);border:1px solid var(--bdr)}
+.cds{background:var(--bg);border:1px solid var(--bdr);border-radius:6px;padding:12px 14px;margin:10px 0;font-size:12px;line-height:1.65;white-space:pre;overflow-x:auto;color:var(--t1)}
+.tip{background:var(--yd);border:1px solid rgba(250,204,21,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.tip strong{color:var(--y)}
+.note{background:var(--bd);border:1px solid rgba(56,189,248,.15);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:var(--t2);line-height:1.6}.note strong{color:var(--b)}
+/* Visual demo */
+.vd{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;padding:20px;margin-bottom:16px}
+.vd h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px}
+.vd-ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.vd-ctrl label{font-size:11px;color:var(--t2)}
+.vd-ctrl input,.vd-ctrl select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:4px 8px;border-radius:5px;font-family:inherit;font-size:12px;outline:none}
+.vd-ctrl input[type=range]{width:120px;accent-color:var(--g)}
+.vd-ctrl input[type=number]{width:55px}
+.vd-ctrl input[type=text]{width:140px}
+.vd-ctrl button{all:unset;cursor:pointer;padding:3px 10px;border-radius:5px;font-size:11px;font-family:inherit}
+.vd-out{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;font-size:13px;line-height:1.7;min-height:50px;transition:all .2s}
+.hl{background:var(--gg);border:1px solid var(--gd);padding:1px 4px;border-radius:3px;color:var(--g)}
+.dm{color:var(--t3)}.ac{color:var(--y)}
+.mem-boxes{display:flex;flex-wrap:wrap;gap:10px}
+.mem-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:8px;padding:10px 14px;min-width:70px;text-align:center;transition:all .3s}
+.mem-box.on{border-color:var(--g);box-shadow:0 0 12px var(--gg)}
+.mb-l{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.mb-v{font-size:16px;font-weight:600;color:var(--t1)}.mb-t{font-size:9px;color:var(--t3);margin-top:2px}
+.arr-vis{display:flex;gap:2px;flex-wrap:wrap}
+.arr-c{background:var(--bg2);border:1px solid var(--bdr);border-radius:5px;padding:6px 10px;font-size:12px;text-align:center;min-width:32px;transition:all .2s;position:relative}
+.arr-c.sel{border-color:var(--g);background:var(--gg);color:var(--g)}
+.arr-c .idx{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--t3)}
+/* Sandbox */
+.sbx{background:var(--bg3);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.sbx-h{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px}
+.sbx-lbl{color:var(--g);font-weight:600;display:flex;align-items:center;gap:6px}
+.sbx-lbl::before{content:'';width:7px;height:7px;background:var(--g);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sbx-run{background:var(--g);color:var(--bg);border:none;padding:4px 12px;border-radius:5px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.sbx-run:hover{filter:brightness(1.1)}
+.sbx-body{display:grid;grid-template-columns:1fr 1fr;min-height:140px}
+.sbx-code{border-right:1px solid var(--bdr)}
+.sbx-code textarea{width:100%;height:100%;min-height:140px;background:0 0;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65;padding:12px 14px;resize:vertical;tab-size:4;white-space:pre}
+.sbx-out{padding:12px 14px;font-size:12px;line-height:1.65;color:var(--t2);overflow:auto;max-height:300px}
+.sbx-out .succ{color:var(--g)}.sbx-out .err{color:var(--r)}.sbx-out .inf{color:var(--b);font-style:italic}
+.nav-row{display:flex;gap:8px;margin-top:28px}
+.nav-btn{flex:1;padding:10px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg3);color:var(--t2);font-family:inherit;font-size:12px;cursor:pointer;transition:all .15s}
+.nav-btn:hover{background:var(--bg4);color:var(--t1)}
+.nav-btn.pri{background:var(--g);color:var(--bg);border-color:var(--g);font-weight:600}
+/* Tabs */
+.tabs{display:flex;gap:4px}
+.tab{all:unset;cursor:pointer;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;color:var(--t2);transition:all .15s}
+.tab:hover{background:var(--bg4);color:var(--t1)}
+.tab.act{background:var(--gg);color:var(--g);font-weight:600}
+#robotView{display:none}
+/* Robot Grid */
+.robot-app{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 53px);overflow:hidden}
+.robot-left{display:flex;flex-direction:column;border-right:1px solid var(--bdr)}
+.robot-grid-wrap{flex:1;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px;position:relative;overflow:hidden}
+.robot-grid{display:grid;gap:1px;background:var(--bdr);border:2px solid var(--bdr);border-radius:8px;overflow:hidden}
+.robot-cell{width:48px;height:48px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;transition:background .2s}
+.robot-cell.wall{background:#1a1a2e}
+.robot-cell.gem{background:var(--bg2)}
+.robot-cell.goal{background:rgba(34,197,94,.05)}
+.robot-cell.path{background:rgba(56,189,248,.04)}
+.robot-cell.visited{background:rgba(167,139,250,.06)}
+.robot-bot{position:absolute;font-size:28px;transition:all .25s ease;z-index:10;filter:drop-shadow(0 0 8px var(--gg))}
+.robot-info{padding:12px 20px;background:var(--bg2);border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.robot-level-info{display:flex;align-items:center;gap:12px}
+.robot-level-badge{background:var(--gg);border:1px solid var(--gd);padding:3px 10px;border-radius:12px;color:var(--g);font-weight:600;font-size:11px}
+.robot-objective{color:var(--t2);font-size:11px;max-width:300px}
+/* Robot editor */
+.robot-right{display:flex;flex-direction:column;background:var(--bg)}
+.robot-toolbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr)}
+.robot-toolbar-left{display:flex;align-items:center;gap:10px;font-size:12px}
+.robot-toolbar-left .dot{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.robot-run{background:var(--g);color:var(--bg);border:none;padding:6px 16px;border-radius:6px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.robot-run:hover{filter:brightness(1.1)}
+.robot-run:disabled{opacity:.5;cursor:not-allowed}
+.robot-speed{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--t2)}
+.robot-speed select{background:var(--bg);border:1px solid var(--bdr);color:var(--t1);padding:3px 6px;border-radius:4px;font-family:inherit;font-size:11px}
+.robot-editor{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.robot-editor textarea{flex:1;background:transparent;border:none;outline:none;color:var(--t1);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;padding:16px;resize:none;tab-size:4;white-space:pre}
+.robot-console{border-top:1px solid var(--bdr);background:var(--bg2);min-height:100px;max-height:160px;overflow-y:auto;padding:10px 16px;font-size:12px;line-height:1.6;color:var(--t2)}
+.robot-console .rc-ok{color:var(--g)}.robot-console .rc-err{color:var(--r)}.robot-console .rc-info{color:var(--b)}
+.robot-levels{display:flex;gap:4px;flex-wrap:wrap}
+.robot-lvl-btn{all:unset;cursor:pointer;width:28px;height:28px;border-radius:6px;background:var(--bg3);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--t2);transition:all .15s}
+.robot-lvl-btn:hover{background:var(--bg4);color:var(--t1)}
+.robot-lvl-btn.cur{background:var(--gg);border-color:var(--gd);color:var(--g)}
+.robot-lvl-btn.beat{background:var(--g);color:var(--bg)}
+/* API ref panel */
+.robot-api{padding:12px 16px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px;color:var(--t2);max-height:120px;overflow-y:auto}
+.robot-api code{background:var(--bg);padding:1px 5px;border-radius:3px;font-size:10.5px;color:var(--g);border:1px solid var(--bdr)}
+@media(max-width:768px){.app{grid-template-columns:1fr}.sb{display:none}.lv{padding:20px}.sbx-body{grid-template-columns:1fr}.sbx-out{border-top:1px solid var(--bdr)}}
+
+</style></head><body>
+<header>
+<div class="logo"><div class="logo-text" style="font-size:18px">HTML<span>.LAB</span></div></div>
+<div class="tabs"><button class="tab act" id="tab-learn" onclick="switchTab('learn')">📖 Learn</button><button class="tab" id="tab-robot" onclick="switchTab('robot')">🎨 Playground</button></div>
+<div class="hdr-r"><div class="pbar"><div class="pbar-f" id="pbar" style="width:0%"></div></div><span id="ptxt">0/30</span><div class="xp" id="xpb">0 XP</div></div>
+</header>
+<div id="learnView" class="app"><nav class="sb" id="sb"></nav><div class="main" id="main"></div></div>
+<div id="robotView" class="robot-app">
+<div class="robot-left">
+<div class="robot-grid-wrap"><div id="robotGrid" class="robot-grid"></div><div id="robotBot" class="robot-bot">🤖</div></div>
+<div class="robot-info">
+<div class="robot-level-info"><div class="robot-level-badge" id="rLevelBadge">Level 1</div><div class="robot-levels" id="rLevelBtns"></div></div>
+<div class="robot-objective" id="rObjective">Move the robot to the green goal.</div>
+</div>
+</div>
+<div class="robot-right">
+<div class="robot-toolbar">
+<div class="robot-toolbar-left"><span class="dot"></span><span>robot.luau</span></div>
+<div style="display:flex;gap:10px;align-items:center">
+<div class="robot-speed"><span>Speed:</span><select id="rSpeed"><option value="300">Normal</option><option value="150">Fast</option><option value="50">Turbo</option><option value="600">Slow</option></select></div>
+<button class="robot-run" id="rRunBtn" onclick="robotRun()">▶ Run</button>
+<button class="robot-run" style="background:var(--bg3);color:var(--t2);border:1px solid var(--bdr)" onclick="robotReset()">↺ Reset</button>
+</div>
+</div>
+<div class="robot-api" id="rApiRef"></div>
+<div class="robot-editor"><textarea id="rCode" spellcheck="false" placeholder="-- Write Luau to control the robot..."></textarea></div>
+<div class="robot-console" id="rConsole"><span class="rc-info">Write Luau and press Run.</span></div>
+</div>
+</div>
+<script>
+const L=[
+{t:"What is HTML?",c:"Basics",desc:"HTML structures web content with tags. Every web page is an HTML document.",
+code:'<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>My Page</title>\n</head>\n<body>\n    <h1>Hello World</h1>\n    <p>This is a paragraph.</p>\n</body>\n</html>',
+extra:'<div class="tip"><strong>💡</strong> Every HTML file needs <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code>.</div>'},
+
+{t:"Headings & Text",c:"Basics",desc:"<code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> for headings, <code>&lt;p&gt;</code> for paragraphs. Semantic hierarchy matters.",
+code:'<h1>Main Title (h1)</h1>\n<h2>Section (h2)</h2>\n<h3>Subsection (h3)</h3>\n\n<p>A paragraph of text. HTML collapses\n   multiple spaces into one.</p>\n\n<p>Use <strong>strong</strong> for importance,\n   <em>emphasis</em> for stress,\n   <mark>mark</mark> for highlights.</p>\n\n<blockquote>A quotation block.</blockquote>\n<pre>Preformatted   text   keeps   spaces.</pre>',
+extra:'<div class="tip"><strong>💡</strong> Only one <code>&lt;h1&gt;</code> per page. Never skip levels (h1 → h3). Screen readers use heading hierarchy.</div>'},
+
+{t:"Links & Images",c:"Basics",desc:"<code>&lt;a&gt;</code> for links, <code>&lt;img&gt;</code> for images. Always add <code>alt</code> text.",
+code:'<!-- Links -->\n<a href="https://example.com">Visit Site</a>\n<a href="/about">Internal Link</a>\n<a href="#section2">Jump to Section</a>\n<a href="mailto:hi@example.com">Email</a>\n<a href="tel:+1234567890">Call</a>\n\n<!-- Images -->\n<img src="photo.jpg" alt="Description of image"\n     width="400" height="300"\n     loading="lazy">\n\n<!-- Image as link -->\n<a href="/gallery">\n    <img src="thumb.jpg" alt="View gallery">\n</a>',
+extra:'<div class="tip"><strong>💡</strong> Always add <code>alt</code> on images. Use <code>loading="lazy"</code> for below-fold images. Set <code>width</code>/<code>height</code> to prevent layout shift.</div>'},
+
+{t:"Lists",c:"Basics",desc:"Ordered (<code>&lt;ol&gt;</code>), unordered (<code>&lt;ul&gt;</code>), and description (<code>&lt;dl&gt;</code>) lists.",
+code:'<!-- Unordered -->\n<ul>\n    <li>Apple</li>\n    <li>Banana</li>\n    <li>Cherry</li>\n</ul>\n\n<!-- Ordered -->\n<ol>\n    <li>First step</li>\n    <li>Second step</li>\n    <li>Third step</li>\n</ol>\n\n<!-- Description list -->\n<dl>\n    <dt>HTML</dt>\n    <dd>Structure</dd>\n    <dt>CSS</dt>\n    <dd>Styling</dd>\n</dl>\n\n<!-- Nested -->\n<ul>\n    <li>Fruits\n        <ul>\n            <li>Apple</li>\n            <li>Banana</li>\n        </ul>\n    </li>\n</ul>'},
+
+{t:"Attributes",c:"Basics",desc:"Key-value pairs on elements. <code>id</code>, <code>class</code>, <code>data-*</code>, and more.",
+code:'<!-- Common attributes -->\n<div id="unique-name">Only one per page</div>\n<div class="card primary">Multiple classes OK</div>\n<div style="color: red;">Inline style (avoid)</div>\n<div title="Tooltip text">Hover me</div>\n<div hidden>Not displayed</div>\n\n<!-- Data attributes -->\n<button data-action="delete" data-id="42">\n    Delete\n</button>\n\n<!-- Boolean attributes -->\n<input disabled>\n<input required>\n<details open>\n    <summary>Click me</summary>\n    <p>Hidden content revealed!</p>\n</details>'},
+
+{t:"Div & Span",c:"Basics",desc:"<code>&lt;div&gt;</code> = block container. <code>&lt;span&gt;</code> = inline container. Use semantic tags first.",
+code:'<!-- div: block-level grouping -->\n<div class="card">\n    <h2>Card Title</h2>\n    <p>Card content</p>\n</div>\n\n<!-- span: inline grouping -->\n<p>The price is <span class="price">$9.99</span></p>\n\n<!-- Prefer semantic elements: -->\n<header>...</header>     <!-- not <div class="header"> -->\n<nav>...</nav>           <!-- not <div class="nav"> -->\n<main>...</main>         <!-- not <div class="content"> -->\n<footer>...</footer>     <!-- not <div class="footer"> -->',
+extra:'<div class="tip"><strong>💡</strong> <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code> have zero semantic meaning. Always prefer semantic HTML elements.</div>'},
+
+{t:"Semantic Layout",c:"Structure",desc:"Semantic elements describe meaning, not just appearance.",
+code:'<body>\n    <header>\n        <nav>\n            <a href="/">Home</a>\n            <a href="/about">About</a>\n        </nav>\n    </header>\n\n    <main>\n        <article>\n            <h1>Article Title</h1>\n            <p>Article content...</p>\n        </article>\n\n        <aside>\n            <h2>Related</h2>\n            <p>Sidebar content</p>\n        </aside>\n    </main>\n\n    <footer>\n        <p>&copy; 2025 My Site</p>\n    </footer>\n</body>',
+extra:'<div class="blk"><h3>When to use what</h3><div class="cds">header    → top of page or section\nnav       → navigation links\nmain      → primary content (one per page)\narticle   → self-contained content\nsection   → thematic grouping\naside     → sidebar / tangential\nfooter    → bottom of page or section</div></div>'},
+
+{t:"Tables",c:"Structure",desc:"For tabular data only — never for layout. Use <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>.",
+code:'<table>\n    <caption>Player Stats</caption>\n    <thead>\n        <tr>\n            <th>Name</th>\n            <th>Score</th>\n            <th>Level</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>Alex</td>\n            <td>9001</td>\n            <td>42</td>\n        </tr>\n        <tr>\n            <td>Sam</td>\n            <td>7500</td>\n            <td>38</td>\n        </tr>\n    </tbody>\n</table>',
+extra:'<div class="tip"><strong>💡</strong> Tables are for DATA (spreadsheets, stats). Use CSS Grid/Flexbox for page layout.</div>'},
+
+{t:"Forms Basics",c:"Forms",desc:"<code>&lt;form&gt;</code> with <code>&lt;input&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;button&gt;</code>. Always pair labels.",
+code:'<form action="/submit" method="POST">\n    <label for="name">Name:</label>\n    <input type="text" id="name" name="name"\n           placeholder="Your name" required>\n\n    <label for="email">Email:</label>\n    <input type="email" id="email" name="email"\n           required>\n\n    <label for="pass">Password:</label>\n    <input type="password" id="pass" name="pass"\n           minlength="8" required>\n\n    <button type="submit">Sign Up</button>\n</form>',
+extra:'<div class="tip"><strong>💡</strong> ALWAYS connect <code>&lt;label for="id"&gt;</code> to <code>&lt;input id="id"&gt;</code>. This is critical for accessibility.</div>'},
+
+{t:"Input Types",c:"Forms",desc:"HTML5 inputs give you free validation and mobile keyboards.",
+code:'<input type="text" placeholder="Any text">\n<input type="email" placeholder="email@example.com">\n<input type="password">\n<input type="number" min="0" max="100" step="1">\n<input type="tel" placeholder="+1 234 567 890">\n<input type="url" placeholder="https://...">\n<input type="date">\n<input type="time">\n<input type="datetime-local">\n<input type="color" value="#06b6d4">\n<input type="range" min="0" max="100">\n<input type="file" accept="image/*">\n<input type="search" placeholder="Search...">\n<input type="hidden" name="csrf" value="token123">',
+extra:'<div class="tip"><strong>💡</strong> Correct types give free validation + mobile keyboards (email shows @, tel shows numpad).</div>'},
+
+{t:"Select, Radio, Checkbox",c:"Forms",desc:"Choice inputs for picking from options.",
+code:'<!-- Select dropdown -->\n<label for="role">Role:</label>\n<select id="role" name="role">\n    <option value="">Choose...</option>\n    <option value="dev">Developer</option>\n    <option value="design">Designer</option>\n    <option value="pm">Product Manager</option>\n</select>\n\n<!-- Radio (pick one) -->\n<fieldset>\n    <legend>Plan:</legend>\n    <label><input type="radio" name="plan" value="free"> Free</label>\n    <label><input type="radio" name="plan" value="pro"> Pro</label>\n</fieldset>\n\n<!-- Checkbox (pick many) -->\n<label><input type="checkbox" name="terms" required> I agree</label>'},
+
+{t:"Textarea & Fieldset",c:"Forms",desc:"Multi-line input and form grouping.",
+code:'<!-- Textarea -->\n<label for="bio">Bio:</label>\n<textarea id="bio" name="bio"\n    rows="4" cols="50"\n    maxlength="500"\n    placeholder="Tell us about yourself..."\n></textarea>\n\n<!-- Fieldset groups related inputs -->\n<fieldset>\n    <legend>Shipping Address</legend>\n\n    <label for="street">Street:</label>\n    <input type="text" id="street" name="street">\n\n    <label for="city">City:</label>\n    <input type="text" id="city" name="city">\n\n    <label for="zip">ZIP:</label>\n    <input type="text" id="zip" name="zip"\n           pattern="[0-9]{5}" inputmode="numeric">\n</fieldset>'},
+
+{t:"Audio & Video",c:"Media",desc:"Native media players. No plugins needed.",
+code:'<!-- Video -->\n<video controls width="640" preload="metadata"\n       poster="thumbnail.jpg">\n    <source src="video.mp4" type="video/mp4">\n    <source src="video.webm" type="video/webm">\n    Your browser does not support video.\n</video>\n\n<!-- Audio -->\n<audio controls preload="metadata">\n    <source src="song.mp3" type="audio/mpeg">\n    <source src="song.ogg" type="audio/ogg">\n</audio>\n\n<!-- Autoplay (muted required) -->\n<video autoplay muted loop playsinline>\n    <source src="bg-video.mp4" type="video/mp4">\n</video>',
+extra:'<div class="tip"><strong>💡</strong> Autoplay only works with <code>muted</code>. Always provide <code>controls</code> unless decorative.</div>'},
+
+{t:"Embed & Iframe",c:"Media",desc:"Embed external content: maps, videos, other sites.",
+code:'<!-- YouTube embed -->\n<iframe\n    src="https://www.youtube.com/embed/VIDEO_ID"\n    width="560" height="315"\n    frameborder="0"\n    allow="accelerometer; autoplay;\n           clipboard-write; encrypted-media"\n    allowfullscreen\n    loading="lazy"\n></iframe>\n\n<!-- Google Maps -->\n<iframe\n    src="https://maps.google.com/maps?q=...&output=embed"\n    width="600" height="400"\n    loading="lazy"\n></iframe>\n\n<!-- SVG inline -->\n<svg width="100" height="100" viewBox="0 0 100 100">\n    <circle cx="50" cy="50" r="40" fill="#06b6d4"/>\n</svg>'},
+
+{t:"Picture & Srcset",c:"Media",desc:"Responsive images: serve the right size for each device.",
+code:'<!-- Responsive with srcset -->\n<img\n    src="photo-800.jpg"\n    srcset="photo-400.jpg 400w,\n           photo-800.jpg 800w,\n           photo-1200.jpg 1200w"\n    sizes="(max-width: 600px) 100vw,\n           (max-width: 1200px) 50vw,\n           800px"\n    alt="Responsive photo"\n    loading="lazy"\n>\n\n<!-- Picture: different images per breakpoint -->\n<picture>\n    <source media="(min-width: 800px)" srcset="wide.jpg">\n    <source media="(min-width: 400px)" srcset="medium.jpg">\n    <img src="small.jpg" alt="Adaptive image">\n</picture>'},
+
+{t:"Meta Tags",c:"Head",desc:"The <code>&lt;head&gt;</code> controls SEO, sharing, and behavior.",
+code:'<head>\n    <meta charset="UTF-8">\n    <meta name="viewport"\n          content="width=device-width, initial-scale=1.0">\n    <title>Page Title (50-60 chars)</title>\n    <meta name="description"\n          content="Page description for search (150 chars)">\n\n    <!-- Open Graph (social sharing) -->\n    <meta property="og:title" content="Title">\n    <meta property="og:description" content="Description">\n    <meta property="og:image" content="https://example.com/img.jpg">\n\n    <!-- Favicon -->\n    <link rel="icon" href="/favicon.ico">\n\n    <!-- CSS -->\n    <link rel="stylesheet" href="styles.css">\n</head>'},
+
+{t:"Script Loading",c:"Head",desc:"How to load JavaScript: <code>defer</code> vs <code>async</code> vs bottom.",
+code:'<!-- Best: defer (loads parallel, runs after parse) -->\n<scr'+'ipt src="app.js" defer></scr'+'ipt>\n\n<!-- Async (loads parallel, runs immediately) -->\n<scr'+'ipt src="analytics.js" async></scr'+'ipt>\n\n<!-- Module (deferred by default) -->\n<scr'+'ipt type="module" src="app.mjs"></scr'+'ipt>\n\n<!-- Inline -->\n<scr'+'ipt>\n    console.log("Runs immediately")\n</scr'+'ipt>\n\n<!-- Old way: bottom of body -->\n<body>\n    <!-- content -->\n    <scr'+'ipt src="app.js"></scr'+'ipt>\n</body>',
+extra:'<div class="blk"><h3>Loading strategies</h3><div class="cds">defer     best for app code (ordered)\nasync     analytics, ads (unordered)\nmodule    modern ES modules\nbottom    legacy fallback</div></div>'},
+
+{t:"Accessibility Basics",c:"A11y",desc:"Make sites usable for everyone. Semantic HTML does most of the work.",
+code:'<!-- Use semantic elements -->\n<nav aria-label="Main navigation">\n    <a href="/">Home</a>\n    <a href="/about">About</a>\n</nav>\n\n<!-- Label all inputs -->\n<label for="search">Search:</label>\n<input type="search" id="search">\n\n<!-- Alt text for images -->\n<img src="chart.png" alt="Sales grew 40% in Q4">\n<img src="decoration.svg" alt="" role="presentation">\n\n<!-- Skip link -->\n<a href="#main" class="sr-only">Skip to content</a>\n<main id="main">...</main>',
+extra:'<div class="tip"><strong>💡</strong> Good HTML IS accessible HTML. Semantic elements + labels + alt text covers 80% of accessibility.</div>'},
+
+{t:"ARIA Roles",c:"A11y",desc:"Add meaning when HTML semantics aren't enough.",
+code:'<!-- Landmark roles (prefer semantic elements) -->\n<div role="navigation">...</div>  <!-- use <nav> -->\n<div role="main">...</div>        <!-- use <main> -->\n\n<!-- Widget roles -->\n<button aria-expanded="false"\n        aria-controls="menu">\n    Menu\n</button>\n<ul id="menu" role="menu" hidden>\n    <li role="menuitem">Option 1</li>\n</ul>\n\n<!-- Live regions -->\n<div aria-live="polite">Status updates here</div>\n<div role="alert">Error: invalid email</div>\n\n<!-- Descriptions -->\n<input aria-describedby="help">\n<span id="help">Must be 8+ characters</span>',
+extra:'<div class="tip"><strong>💡</strong> First rule of ARIA: don\'t use ARIA if a native HTML element works. <code>&lt;button&gt;</code> beats <code>&lt;div role="button"&gt;</code>.</div>'},
+
+{t:"Dialog & Details",c:"Interactive",desc:"Native popups and accordions — no JavaScript needed for basic use.",
+code:'<!-- Dialog (modal) -->\n<dialog id="myDialog">\n    <h2>Confirm</h2>\n    <p>Are you sure?</p>\n    <form method="dialog">\n        <button value="cancel">Cancel</button>\n        <button value="confirm">Confirm</button>\n    </form>\n</dialog>\n<button onclick="myDialog.showModal()">Open</button>\n\n<!-- Details/Summary (accordion) -->\n<details>\n    <summary>FAQ: How does it work?</summary>\n    <p>Click the summary to toggle content.</p>\n</details>\n\n<details open>\n    <summary>Open by default</summary>\n    <p>This starts expanded.</p>\n</details>'},
+
+{t:"Template & Slot",c:"Interactive",desc:"Reusable HTML fragments and Web Component slots.",
+code:'<!-- Template (not rendered until cloned) -->\n<template id="card-tpl">\n    <div class="card">\n        <h3 class="title"></h3>\n        <p class="body"></p>\n    </div>\n</template>\n\n<scr'+'ipt>\nconst tpl = document.getElementById("card-tpl")\nconst clone = tpl.content.cloneNode(true)\nclone.querySelector(".title").textContent = "Hello"\nclone.querySelector(".body").textContent = "World"\ndocument.body.appendChild(clone)\n</scr'+'ipt>\n\n<!-- Slot (Web Components) -->\n<my-card>\n    <span slot="title">Custom Title</span>\n    <p slot="content">Custom content</p>\n</my-card>'},
+
+{t:"Data Attributes",c:"Interactive",desc:"Store custom data on elements with <code>data-*</code>.",
+code:'<!-- Set data attributes -->\n<button\n    data-action="delete"\n    data-item-id="42"\n    data-confirm="true">\n    Delete Item\n</button>\n\n<div class="tabs">\n    <button data-tab="overview">Overview</button>\n    <button data-tab="details">Details</button>\n    <button data-tab="reviews">Reviews</button>\n</div>\n\n<!-- Access in JS: -->\n<!-- btn.dataset.action     → "delete" -->\n<!-- btn.dataset.itemId     → "42" -->\n<!-- btn.dataset.confirm    → "true" -->\n\n<!-- Access in CSS: -->\n<!-- [data-tab="overview"] { ... } -->',
+extra:'<div class="tip"><strong>💡</strong> <code>data-*</code> attributes bridge HTML and JS. <code>dataset</code> auto-converts kebab-case to camelCase.</div>'},
+
+{t:"Performance",c:"Best Practices",desc:"Load fast: preload, lazy loading, resource hints.",
+code:'<head>\n    <!-- Preload critical resources -->\n    <link rel="preload" href="font.woff2"\n          as="font" type="font/woff2" crossorigin>\n    <link rel="preload" href="hero.jpg" as="image">\n\n    <!-- Preconnect to external domains -->\n    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="dns-prefetch" href="https://cdn.example.com">\n</head>\n\n<body>\n    <!-- Lazy load below-fold images -->\n    <img src="photo.jpg" loading="lazy" alt="...">\n\n    <!-- Lazy load iframes -->\n    <iframe src="map.html" loading="lazy"></iframe>\n\n    <!-- Async decode images -->\n    <img src="big.jpg" decoding="async" alt="...">\n</body>'},
+
+{t:"Common Patterns",c:"Best Practices",desc:"Real-world HTML patterns you will use constantly.",
+code:'<!-- Card -->\n<article class="card">\n    <img src="thumb.jpg" alt="" loading="lazy">\n    <div class="card-body">\n        <h3>Title</h3>\n        <p>Description text here.</p>\n        <a href="/detail">Read more</a>\n    </div>\n</article>\n\n<!-- Hero section -->\n<section class="hero">\n    <h1>Big Bold Headline</h1>\n    <p>Supporting text underneath.</p>\n    <a href="/start" class="btn">Get Started</a>\n</section>\n\n<!-- Breadcrumb -->\n<nav aria-label="Breadcrumb">\n    <ol>\n        <li><a href="/">Home</a></li>\n        <li><a href="/products">Products</a></li>\n        <li aria-current="page">Widget</li>\n    </ol>\n</nav>'}
+];
+
+// ═══ HELPERS ═══
+const E=id=>document.getElementById(id);
+const H=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let ci=0,done=new Set(),xp=0;
+window._ld=["A","B","C","D"];window._dd={name:"Alex",level:10,hp:100};
+const vdFns={};
+function uv(i){const fn=vdFns[i];const el=document.getElementById('vdo_'+i);if(fn&&el)el.innerHTML=fn();}
+function LO(op){switch(op){case'push':_ld.push(String.fromCharCode(65+_ld.length));break;case'pop':if(_ld.length)_ld.pop();break;case'sort':_ld.sort();break;case'rev':_ld.reverse();break;case'rst':window._ld=["A","B","C","D"];}uv(11);}
+function DO(op){switch(op){case'set':_dd[E('v_dk').value]=isNaN(E('v_dv').value)?E('v_dv').value:Number(E('v_dv').value);break;case'del':delete _dd[E('v_dk').value];break;case'rst':window._dd={name:"Alex",level:10,hp:100};}uv(14);}
+
+// ═══ RENDER ═══
+function updH(){E('pbar').style.width=(done.size/L.length*100)+'%';E('ptxt').textContent=done.size+'/'+L.length;E('xpb').textContent=xp+' XP';}
+function rSB(){let cat='',h='';L.forEach((l,i)=>{if(l.c!==cat){cat=l.c;h+=`<div class="sb-sec">${cat}</div>`;}h+=`<div class="sb-i ${i===ci?'act':''} ${done.has(i)?'done':''}" onclick="go(${i})"><div class="si-n">${done.has(i)?'✓':(i+1)}</div><span>${l.t}</span></div>`;});E('sb').innerHTML=h;}
+function go(i){
+  ci=i;rSB();const l=L[i];
+  let h=`<div class="lv"><div class="l-badge">Lesson ${String(i+1).padStart(2,'0')}</div><h1 class="l-title">${l.t}</h1><p class="l-desc">${l.desc}</p>`;
+  // Visual demo
+  if(l.vis){vdFns[i]=l.vis.fn;h+=`<div class="vd"><h3>👁 ${l.vis.title}</h3><div class="vd-ctrl">${l.vis.ctrl}</div><div class="vd-out" id="vdo_${i}"></div></div>`;}
+  // Extra content before sandbox
+  if(l.extra) h+=l.extra;
+  // Sandbox
+  h+=`<div class="sbx"><div class="sbx-h"><div class="sbx-lbl">Interactive Sandbox</div><button class="sbx-run" onclick="run(${i})">▶ Run</button></div><div class="sbx-body"><div class="sbx-code"><textarea id="sc_${i}" spellcheck="false">${H(l.code)}</textarea></div><div class="sbx-out" id="so_${i}"><span class="inf">Press Run or Ctrl+Enter</span></div></div></div>`;
+  // Nav
+  h+=`<div class="nav-row">${i>0?`<button class="nav-btn" onclick="go(${i-1})">← Previous</button>`:'<div></div>'}${i<L.length-1?`<button class="nav-btn pri" onclick="go(${i+1})">Next →</button>`:`<button class="nav-btn pri" onclick="alert('🎉 All 40 lessons complete!')">🎉 Finish!</button>`}</div></div>`;
+  E('main').innerHTML=h;E('main').scrollTop=0;
+  // Init visual demo
+  if(l.vis)setTimeout(()=>uv(i),20);
+  // Tab support in textareas
+  const ta=E('sc_'+i);if(ta){ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart,end=ta.selectionEnd;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(end);ta.selectionStart=ta.selectionEnd=s+4;}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(i);}if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind.length+ext.length;}});}
+}
+
+
+
+
+
+// ═══ HTML INTERPRETER ═══
+function run(i){const code=E('sc_'+i).value;const out=E('so_'+i);if(code.trim()){out.innerHTML='<div class="succ" style="white-space:pre-wrap;font-size:11px;line-height:1.6">'+H(code).replace(/&lt;!--(.*?)--&gt;/gs,'<span style="color:var(--t3)">&lt;!--$1--&gt;</span>').replace(/&lt;(\/?)([\w-]+)/g,'&lt;<span style="color:#f472b6">$1$2</span>').replace(/([\w-]+)=&quot;/g,'<span style="color:#7dd3fc">$1</span>=&quot;')+'</div>';if(!done.has(ci)){done.add(ci);xp+=25;updH();rSB();}}else{out.innerHTML='<span class="inf">Write HTML and press Run</span>';}}
+
+// ═══ TAB SWITCHING ═══
+function switchTab(t){if(t==='robot')setTimeout(initPlayground,50);
+  document.getElementById('learnView').style.display=t==='learn'?'grid':'none';
+  document.getElementById('robotView').style.display=t==='robot'?'grid':'none';
+  document.getElementById('tab-learn').classList.toggle('act',t==='learn');
+  document.getElementById('tab-robot').classList.toggle('act',t==='robot');
+  if(t==='robot'&&!window._robotInit){window._robotInit=true;initRobot();}
+}
+
+// ═══ ROBOT ENGINE ═══
+const RLEVELS=[
+  {name:"First Steps",w:6,h:6,
+   obj:"Move the robot to the 🟢 goal using <code>robot.move_right()</code> and <code>robot.move_down()</code>.",
+   hint:"# Move right 3 times, then down 3 times\nrobot.move_right()\nrobot.move_right()\nrobot.move_right()\nrobot.move_down()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[3,3]],walls:[],gems:[],
+   api:["robot.moveUp()","robot.moveDown()","robot.moveLeft()","robot.moveRight()"],
+   check:s=>s.goals===1},
+  {name:"Loops",w:7,h:5,
+   obj:"Use a <code>for</code> loop to move the robot 6 spaces right to reach the goal.",
+   hint:"# Use a loop instead of repeating!\nfor i in range(6):\n    robot.move_right()",
+   bot:[0,2],goal:[[6,2]],walls:[],gems:[],
+   api:["for (let i=0; i<n; i++):","robot.move_up/down/left/right()"],
+   check:s=>s.goals===1},
+  {name:"Gem Collector",w:7,h:7,
+   obj:"Collect all 💎 gems. Use <code>robot.grab()</code> when standing on a gem.",
+   hint:"# Collect gems in a line\nfor i in range(5):\n    robot.move_right()\n    robot.grab()",
+   bot:[0,3],goal:[],gems:[[1,3],[2,3],[3,3],[4,3],[5,3]],walls:[],
+   api:["robot.grab()","robot:hasGem()","robot:gemsLeft()"],
+   check:s=>s.gems>=5},
+  {name:"Walls",w:8,h:8,
+   obj:"Navigate around walls to reach the goal. Plan your path!",
+   hint:"# Go right, then navigate around the wall\nfor i in range(3):\n    robot.move_right()\nfor i in range(4):\n    robot.move_down()\nfor i in range(4):\n    robot.move_right()\nrobot.move_down()\nrobot.move_down()",
+   bot:[0,0],goal:[[7,6]],walls:[[3,0],[3,1],[3,2],[3,3],[3,4],[5,3],[5,4],[5,5],[5,6],[5,7]],gems:[],
+   api:["robot.canMove(dir)","robot:getPos()","robot.moveRight()"],
+   check:s=>s.goals===1},
+  {name:"Sensing",w:8,h:6,
+   obj:"Use <code>robot.can_move()</code> to navigate a maze. Check before you move!",
+   hint:'// Wall-following algorithm\nfor (let step = 0; step < 30; step++)\n    if (robot.canMove("right"):\n        robot.moveRight()\n    } else if (robot.canMove("down"):\n        robot.moveDown()\n    elif robot.canMove("left"):\n        robot.moveLeft()\n    else) {\n        robot) {moveUp()\n}',
+   bot:[0,0],goal:[[7,5]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,2],[3,3],[3,4],[3,5],[5,0],[5,1],[5,2],[5,3],[6,3],[7,0],[7,1],[7,2],[7,3]],
+   api:['robot.canMove("up"/"down"/"left"/"right")','if/elif/else','robot:getPos() → (x,y)'],
+   check:s=>s.goals===1},
+  {name:"Functions",w:8,h:8,
+   obj:"Define a function to collect a row of gems, then call it 3 times.",
+   hint:"def collect_row():\n    for i in range(6):\n        robot.move_right()\n        robot.grab()\n    # Go back and down\n    for i in range(6):\n        robot.move_left()\n    robot.move_down()\n\ncollect_row()\ncollect_row()\ncollect_row()",
+   bot:[0,1],goal:[],gems:[[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[6,3]],walls:[],
+   api:["def my_function():","robot.grab()","Use functions to avoid repeating code"],
+   check:s=>s.gems>=18},
+  {name:"While Loop",w:8,h:8,
+   obj:"Use <code>while</code> and <code>robot.can_move()</code> to walk until you hit a wall, then turn.",
+   hint:'// Walk right until wall, then down, repeat\nwhile (robot.canMove("right"):\n    robot.moveRight()\nwhile robot.canMove("down"):\n    robot)moveDown()',
+   bot:[0,0],goal:[[7,7]],walls:[[4,0],[4,1],[4,2],[4,3],[0,4],[1,4],[2,4],[3,4],[4,4]],gems:[],
+   api:['while condition:','robot.canMove("dir")','Combine while + sensing'],
+   check:s=>s.goals===1},
+  {name:"Zigzag",w:10,h:8,
+   obj:"Collect ALL gems in a zigzag pattern. Use variables to track direction.",
+   hint:'going_right = true\nfor (let row = 0; row < 6; row++)\n    for (let col = 0; col < 8; col++)\n        robot.grab()\n        if (going_right:\n            if robot.canMove("right"):\n                robot.moveRight()\n        } else {\n            if robot.canMove("left"):\n                robot.moveLeft()\n    robot) {moveDown()\n    going_right = not going_right\n    end\n}',
+   bot:[0,0],goal:[],gems:(()=>{const g=[];for(let y=0;y<6;y++)for(let x=0;x<9;x++)g.push([x,y]);return g;})(),walls:[],
+   api:["Variables: going_right = True","not (flip boolean)","Nested for loops"],
+   check:s=>s.gems>=40},
+  {name:"Pathfinder",w:10,h:10,
+   obj:"Navigate a complex maze to reach the goal. Use sensing + while loops.",
+   hint:'// Right-hand wall following\nfor (let step = 0; step < 80; step++)\n    if (robot.atGoal():\n        break\n    if robot.canMove("right"):\n        robot.moveRight()\n    } else if (robot.canMove("down"):\n        robot.moveDown()\n    elif robot.canMove("up"):\n        robot.moveUp()\n    elif robot.canMove("left")) {\n        robot) {moveLeft()\n}',
+   bot:[0,0],goal:[[9,9]],gems:[],
+   walls:[[1,0],[1,1],[1,2],[3,1],[3,2],[3,3],[3,4],[5,0],[5,1],[5,2],[5,3],[5,5],[5,6],[7,2],[7,3],[7,4],[7,5],[7,6],[7,7],[2,6],[2,7],[2,8],[4,7],[4,8],[4,9],[8,8],[8,9],[6,8],[0,4],[0,5],[9,0],[9,1],[9,2],[9,3],[9,4]],
+   api:['robot.atGoal()','break','Complex navigation'],
+   check:s=>s.goals===1},
+  {name:"Boss Level",w:12,h:10,
+   obj:"Collect all 💎 gems AND reach the 🟢 goal. Use everything you've learned!",
+   hint:'// Plan your route!\n// Hint: collect gems first, then navigate to goal\nfor (let i = 0; i < 5; i++)\n    robot.moveRight()\n    robot.grab()\n\nfor (let i = 0; i < 4; i++)\n    robot.moveDown()\n    robot.grab()\n\nfor (let i = 0; i < 6; i++)\n    robot.moveRight()\n\nwhile (not robot.atGoal():\n    if (robot.canMove("down"):\n        robot.moveDown()\n    } else if (robot) {canMove("right")) {\n        robot)moveRight()\n}\n}\n}',
+   bot:[0,0],goal:[[11,9]],
+   gems:[[1,0],[2,0],[3,0],[4,0],[5,0],[5,1],[5,2],[5,3],[5,4],[8,5],[8,6],[8,7],[8,8],[10,2],[10,3],[10,4]],
+   walls:[[6,0],[6,1],[6,2],[6,3],[6,4],[3,4],[3,5],[3,6],[3,7],[7,6],[7,7],[7,8],[9,0],[9,1],[9,2],[9,5],[9,6],[9,7],[9,8],[0,8],[1,8],[2,8],[5,8],[5,9]],
+   api:['Everything!','Functions, loops, sensing','Plan before coding'],
+   check:s=>s.goals===1&&s.gems>=10}
+];
+
+let rLevel=0,rState=null,rRunning=false,rBeaten=new Set();
+
+function initRobot(){
+  renderRobotLevels();
+  loadRobotLevel(0);
+  // Tab support
+  const ta=E('rCode');
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.value=ta.value.substring(0,s)+'    '+ta.value.substring(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();robotRun();}
+    if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const p=ta.selectionStart;const b=ta.value.substring(0,p),a=ta.value.substring(p);const cl=b.split('\n').pop();const ind2=cl.match(/^\s*/)[0];const ext=cl.trim().endsWith(':')?'    ':'';ta.value=b+'\n'+ind2+ext+a;ta.selectionStart=ta.selectionEnd=p+1+ind2.length+ext.length;}
+  });
+}
+
+function renderRobotLevels(){
+  E('rLevelBtns').innerHTML=RLEVELS.map((_,i)=>
+    `<button class="robot-lvl-btn ${i===rLevel?'cur':''} ${rBeaten.has(i)?'beat':''}" onclick="loadRobotLevel(${i})">${i+1}</button>`
+  ).join('');
+}
+
+function loadRobotLevel(i){
+  rLevel=i;
+  const lv=RLEVELS[i];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  E('rLevelBadge').textContent=`Level ${i+1}: ${lv.name}`;
+  E('rObjective').innerHTML=lv.obj;
+  E('rCode').value=lv.hint;
+  E('rConsole').innerHTML='<span class="rc-info">Write code and press Run. Ctrl+Enter to execute.</span>';
+  E('rApiRef').innerHTML='<strong style="color:var(--g)">API:</strong> '+lv.api.map(a=>`<code>${a}</code>`).join(' &nbsp; ');
+  renderRobotLevels();
+  renderGrid();
+}
+
+function renderGrid(){
+  const lv=RLEVELS[rLevel];
+  const g=E('robotGrid');
+  g.style.gridTemplateColumns=`repeat(${lv.w},48px)`;
+  let html='';
+  for(let y=0;y<lv.h;y++){
+    for(let x=0;x<lv.w;x++){
+      const isWall=lv.walls.some(w=>w[0]===x&&w[1]===y);
+      const isGem=lv.gems.some(gm=>gm[0]===x&&gm[1]===y)&&!rState.collected.has(`${x},${y}`);
+      const isGoal=lv.goal.some(gl=>gl[0]===x&&gl[1]===y);
+      let cls='robot-cell';
+      if(isWall)cls+=' wall';
+      else if(isGoal)cls+=' goal';
+      let content='';
+      if(isWall)content='🧱';
+      else if(isGem)content='💎';
+      else if(isGoal)content='🟢';
+      html+=`<div class="${cls}" id="rc_${x}_${y}">${content}</div>`;
+    }
+  }
+  g.innerHTML=html;
+  updateBotPos();
+}
+
+function updateBotPos(){
+  const bot=E('robotBot');
+  const cell=document.getElementById(`rc_${rState.x}_${rState.y}`);
+  if(cell){
+    const gw=E('robotGrid');
+    const gr=gw.getBoundingClientRect();
+    const cr=cell.getBoundingClientRect();
+    bot.style.left=(cr.left-gr.left+cr.width/2-16)+'px';
+    bot.style.top=(cr.top-gr.top+cr.height/2-16)+'px';
+  }
+}
+
+function rLog(msg,cls='rc-ok'){
+  const c=E('rConsole');
+  c.innerHTML+=`<div class="${cls}">${msg}</div>`;
+  c.scrollTop=c.scrollHeight;
+}
+
+async function robotRun(){
+  if(rRunning)return;
+  rRunning=true;
+  E('rRunBtn').disabled=true;
+  // Reset state but keep level
+  const lv=RLEVELS[rLevel];
+  rState={x:lv.bot[0],y:lv.bot[1],gems:0,goals:0,steps:0,collected:new Set(),dead:false};
+  renderGrid();
+  E('rConsole').innerHTML='';
+  rLog('Running...','rc-info');
+
+  const code=E('rCode').value;
+  const speed=parseInt(E('rSpeed').value);
+  const actions=[];
+
+  // Parse code using existing interpreter, but capture robot commands
+  try{
+    robotParseLua(code,actions);
+  }catch(e){
+    rLog(`Error: ${e.message}`,'rc-err');
+    rRunning=false;E('rRunBtn').disabled=false;return;
+  }
+
+  // Execute actions with animation
+  for(const act of actions){
+    if(rState.dead)break;
+    await new Promise(r=>setTimeout(r,speed));
+    executeRobotAction(act);
+    updateBotPos();
+    renderGrid();
+  }
+
+  // Check win
+  const lv2=RLEVELS[rLevel];
+  if(lv2.check(rState)){
+    rLog(`✅ Level ${rLevel+1} complete! (+50 XP)`,'rc-ok');
+    if(!rBeaten.has(rLevel)){rBeaten.add(rLevel);xp+=50;updH();}
+    renderRobotLevels();
+  }else if(!rState.dead){
+    rLog(`❌ Objective not met. Gems: ${rState.gems}, Goals reached: ${rState.goals}`,'rc-err');
+  }
+  rLog(`Steps: ${rState.steps}`,'rc-info');
+  rRunning=false;E('rRunBtn').disabled=false;
+}
+
+function robotReset(){
+  if(rRunning)return;
+  loadRobotLevel(rLevel);
+}
+
+function executeRobotAction(act){
+  const lv=RLEVELS[rLevel];
+  const isWall=(x,y)=>x<0||y<0||x>=lv.w||y>=lv.h||lv.walls.some(w=>w[0]===x&&w[1]===y);
+
+  switch(act.type){
+    case'move':{
+      let nx=rState.x,ny=rState.y;
+      if(act.dir==='up')ny--;if(act.dir==='down')ny++;if(act.dir==='left')nx--;if(act.dir==='right')nx++;
+      if(isWall(nx,ny)){rLog(`💥 Can't move ${act.dir} — wall/edge!`,'rc-err');rState.dead=true;return;}
+      rState.x=nx;rState.y=ny;rState.steps++;
+      // Check goal
+      if(lv.goal.some(g=>g[0]===nx&&g[1]===ny))rState.goals=1;
+      // Mark visited
+      const cell=document.getElementById(`rc_${nx}_${ny}`);
+      if(cell&&!cell.classList.contains('goal'))cell.classList.add('visited');
+      break;
+    }
+    case'grab':{
+      const key=`${rState.x},${rState.y}`;
+      if(lv.gems.some(g=>g[0]===rState.x&&g[1]===rState.y)&&!rState.collected.has(key)){
+        rState.collected.add(key);rState.gems++;
+        rLog(`💎 Grabbed gem! (${rState.gems} total)`);
+      }else{
+        rLog('Nothing to grab here.','rc-info');
+      }
+      break;
+    }
+    case'print':rLog(act.msg);break;
+  }
+}
+
+// Parse Python code into robot actions
+
+
+
+
+
+
+
+function robotParseLua(code,actions){}
+function initPlayground(){
+    const rv=document.getElementById('robotView');
+    if(!rv||rv.dataset.pgInit)return;rv.dataset.pgInit='1';
+    rv.innerHTML=`<div style="display:flex;height:100%;gap:0;min-height:0"><div style="flex:1;display:flex;flex-direction:column;border-right:1px solid var(--bdr)"><div style="padding:8px 12px;font-size:11px;color:var(--t2);border-bottom:1px solid var(--bdr);display:flex;gap:8px"><span style="color:var(--g);font-weight:700">HTML + CSS</span><span style="flex:1"></span><button onclick="runPG()" style="background:var(--g);color:var(--bg);border:none;padding:2px 12px;border-radius:4px;cursor:pointer;font-size:11px">▶ Run</button></div><textarea id="pg_code" style="flex:1;background:var(--bg);color:var(--t1);border:none;padding:12px;font-family:'JetBrains Mono',monospace;font-size:12px;resize:none;outline:none;line-height:1.6" spellcheck="false"></textarea></div><div style="flex:1;display:flex;flex-direction:column"><div style="padding:8px 12px;font-size:11px;color:var(--t2);border-bottom:1px solid var(--bdr)"><span style="color:var(--g);font-weight:700">Preview</span></div><div style="flex:1;position:relative;min-height:0"><iframe id="pg_frame" style="width:100%;height:100%;border:none;background:white;position:absolute;top:0;left:0" sandbox="allow-scripts"></iframe></div></div></div>`;
+    const ta=document.getElementById('pg_code');
+    ta.value='<style>\n  body {\n    margin: 0;\n    min-height: 100vh;\n    display: grid;\n    place-items: center;\n    font-family: system-ui, sans-serif;\n    background: #0f172a;\n    color: white;\n  }\n  .card {\n    background: #1e293b;\n    padding: 32px;\n    border-radius: 16px;\n    box-shadow: 0 8px 32px rgba(0,0,0,0.3);\n    text-align: center;\n    transition: transform 0.3s;\n  }\n  .card:hover { transform: translateY(-4px) scale(1.02); }\n  h1 { color: #f43f5e; margin: 0 0 8px; }\n  p { color: #94a3b8; margin: 0; }\n  .btn {\n    display: inline-block;\n    margin-top: 16px;\n    padding: 10px 24px;\n    background: linear-gradient(135deg, #f43f5e, #8b5cf6);\n    color: white;\n    border-radius: 8px;\n    text-decoration: none;\n    font-weight: 600;\n    transition: opacity 0.2s;\n  }\n  .btn:hover { opacity: 0.9; }\n</style>\n\n<div class="card">\n  <h1>HTML.LAB</h1>\n  <p>Edit this code and press Run!</p>\n  <a class="btn" href="#">Try It</a>\n</div>';
+    ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runPG();}if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart,b=ta.value;ta.value=b.slice(0,s)+'    '+b.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;}});
+    runPG();
+}
+function runPG(){const code=document.getElementById('pg_code').value;document.getElementById('pg_frame').srcdoc=code;}
+
+
+// ═══ INIT ═══
+rSB();go(0);
+</script>
+</body>
+</html>
